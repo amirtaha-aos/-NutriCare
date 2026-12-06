@@ -86,3 +86,6 @@ gateway/*.enc
 *.jks
 *.p12
 android/app/src/androidTest/assets/qa-pose.jpg
+
+# Required bootstrap binary for building a clean checkout
+!android/gradle/wrapper/gradle-wrapper.jar
