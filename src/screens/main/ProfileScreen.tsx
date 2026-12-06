@@ -195,9 +195,9 @@ const ProfileScreen: React.FC = () => {
     </TouchableOpacity>
   );
 
-  const genderOptions = ['male', 'female', 'other'];
-  const activityOptions = ['sedentary', 'light', 'moderate', 'active', 'very_active'];
-  const goalOptions = ['lose_weight', 'maintain', 'gain_muscle'];
+  const genderOptions = ['male', 'female', 'other'] as const;
+  const activityOptions = ['sedentary', 'light', 'moderate', 'active', 'very_active'] as const;
+  const goalOptions = ['lose_weight', 'maintain', 'gain_muscle'] as const;
 
   return (
     <View style={styles.container}>
@@ -510,9 +510,9 @@ const ProfileScreen: React.FC = () => {
 
         {/* Logout Button */}
         <Animated.View style={{ opacity: fadeAnim, transform: [{ translateY: slideAnim }] }}>
-          <TouchableOpacity style={styles.logoutButton} onPress={handleLogout} activeOpacity={0.8}>
+          <TouchableOpacity style={styles.logoutButton} onPress={()=>Alert.alert('Personal profile','Your information is stored on this device.')} activeOpacity={0.8}>
             <Icon name="logout" size={20} color="#EF4444" />
-            <Text style={styles.logoutButtonText}>Logout</Text>
+            <Text style={styles.logoutButtonText}>On-device profile</Text>
           </TouchableOpacity>
         </Animated.View>
 

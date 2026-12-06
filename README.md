@@ -1,5 +1,16 @@
 # NutriCare Mobile App
 
+## Current Android release: 1.6.0
+
+Download the APK from [GitHub Releases](https://github.com/amirtaha-aos/-NutriCare/releases/tag/v1.6.0). This checkout includes the Android app and the Cloudflare clinical gateway. See [RELEASE.md](RELEASE.md) for build, deployment, validation and distribution details. The Android package version is authoritative.
+
+- Hosted Auth0 sign-in and independent patient / clinician workspaces.
+- Shared clinical records, laboratory images, medications, budget and nearby shopping inputs.
+- Clinician approval before a patient can view a generated plan; approval synchronization and canonical nutrition totals shared with the PDF.
+- Live on-device joint tracking for squats and push-ups, separate correct / flagged counts and sound feedback.
+
+Camera form feedback uses 2D landmark rules. Physical-phone accuracy during real human exercise has not yet been validated. Server AI analysis needs a configured provider and remains subject to its availability and quotas.
+
 AI-Powered Nutrition Assistant for Android & iOS
 
 ## Features

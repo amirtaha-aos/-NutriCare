@@ -67,20 +67,11 @@ const ChallengesScreen = () => {
       }
     } catch (error) {
       console.error('Error fetching challenges:', error);
-      setChallenges(getDemoChallenges());
+      setChallenges([]);
     } finally {
       setLoading(false);
     }
   };
-
-  const getDemoChallenges = (): Challenge[] => [
-    { id: 'daily_3meals', title: 'Three Square Meals', description: 'Log 3 meals today', type: 'daily', category: 'nutrition', requirement: { type: 'meals', value: 3 }, xpReward: 30, progress: 2, completed: false, joined: true },
-    { id: 'daily_water8', title: 'Stay Hydrated', description: 'Drink 8 glasses of water', type: 'daily', category: 'hydration', requirement: { type: 'water', value: 8 }, xpReward: 25, progress: 5, completed: false, joined: true },
-    { id: 'daily_exercise', title: 'Get Moving', description: 'Complete 1 workout', type: 'daily', category: 'exercise', requirement: { type: 'exercise', value: 1 }, xpReward: 35, progress: 1, completed: true, joined: true },
-    { id: 'weekly_meals20', title: 'Consistent Logger', description: 'Log 20 meals this week', type: 'weekly', category: 'nutrition', requirement: { type: 'meals', value: 20 }, xpReward: 150, progress: 12, completed: false, joined: true },
-    { id: 'weekly_exercise5', title: 'Active Week', description: 'Complete 5 workouts this week', type: 'weekly', category: 'exercise', requirement: { type: 'exercise', value: 5 }, xpReward: 200, progress: 3, completed: false, joined: true },
-    { id: 'weekly_streak7', title: 'Perfect Week', description: 'Maintain a 7-day streak', type: 'weekly', category: 'mixed', requirement: { type: 'streak', value: 7 }, xpReward: 250, progress: 4, completed: false, joined: false },
-  ];
 
   const joinChallenge = async (challengeId: string) => {
     try {
@@ -89,9 +80,7 @@ const ChallengesScreen = () => {
         prev.map(c => (c.id === challengeId ? { ...c, joined: true } : c))
       );
     } catch (error) {
-      setChallenges(prev =>
-        prev.map(c => (c.id === challengeId ? { ...c, joined: true } : c))
-      );
+      console.error('Unable to join challenge',error);
     }
   };
 

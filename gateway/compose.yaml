@@ -1,0 +1,34 @@
+services:
+  gateway:
+    build: .
+    restart: unless-stopped
+    environment:
+      CARE_STORAGE_KEY: ${CARE_STORAGE_KEY:?set persistent storage encryption key}
+      GATEWAY_TOKEN: ${GATEWAY_TOKEN:?set gateway token}
+      AUTH0_DOMAIN: ${AUTH0_DOMAIN:?set identity domain}
+      AUTH0_CLIENT_ID: ${AUTH0_CLIENT_ID:?set native application ID}
+      AUTH0_AUDIENCE: ${AUTH0_AUDIENCE:?set API audience}
+      CARE_ADMIN_EMAILS: ${CARE_ADMIN_EMAILS:?set verified clinician email}
+      AI_PROVIDER: ${AI_PROVIDER:-groq}
+      GROQ_MODEL: ${GROQ_MODEL:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    volumes:
+      - records:/data
+  https:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      NUTRICARE_HOST: ${NUTRICARE_HOST:?set public DNS hostname}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - caddy_config:/config
+volumes:
+  records:
+  certificates:
+  caddy_config:

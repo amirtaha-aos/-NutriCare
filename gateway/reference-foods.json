@@ -1,0 +1,464 @@
+[
+  {
+    "id": "fdc168409",
+    "name": "Cucumber, with peel, raw",
+    "source": "USDA SR Legacy / FDC 168409",
+    "nutrients": {
+      "calories": 15,
+      "protein": 0.65,
+      "carbs": 3.63,
+      "fats": 0.11
+    },
+    "pricePer100g": null,
+    "currency": "",
+    "allergens": ""
+  },
+  {
+    "id": "fdc168462",
+    "name": "Spinach, raw",
+    "source": "USDA SR Legacy / FDC 168462",
+    "nutrients": {
+      "calories": 23,
+      "protein": 2.86,
+      "carbs": 3.63,
+      "fats": 0.39
+    },
+    "pricePer100g": null,
+    "currency": "",
+    "allergens": ""
+  },
+  {
+    "id": "fdc168935",
+    "name": "Rice, white, long-grain, regular, cooked, unenriched, with salt",
+    "source": "USDA SR Legacy / FDC 168935",
+    "nutrients": {
+      "calories": 130,
+      "protein": 2.69,
+      "carbs": 28.17,
+      "fats": 0.28
+    },
+    "pricePer100g": null,
+    "currency": "",
+    "allergens": ""
+  },
+  {
+    "id": "fdc169097",
+    "name": "Oranges, raw, all commercial varieties",
+    "source": "USDA SR Legacy / FDC 169097",
+    "nutrients": {
+      "calories": 47,
+      "protein": 0.94,
+      "carbs": 11.75,
+      "fats": 0.12
+    },
+    "pricePer100g": null,
+    "currency": "",
+    "allergens": ""
+  },
+  {
+    "id": "fdc169753",
+    "name": "Rice, white, long-grain, regular, cooked, enriched, with salt",
+    "source": "USDA SR Legacy / FDC 169753",
+    "nutrients": {
+      "calories": 130,
+      "protein": 2.69,
+      "carbs": 28.17,
+      "fats": 0.28
+    },
+    "pricePer100g": null,
+    "currency": "",
+    "allergens": ""
+  },
+  {
+    "id": "fdc170114",
+    "name": "Potatoes, boiled, cooked in skin, flesh, with salt",
+    "source": "USDA SR Legacy / FDC 170114",
+    "nutrients": {
+      "calories": 87,
+      "protein": 1.87,
+      "carbs": 20.13,
+      "fats": 0.1
+    },
+    "pricePer100g": null,
+    "currency": "",
+    "allergens": ""
+  },
+  {
+    "id": "fdc170187",
+    "name": "Nuts, walnuts, english",
+    "source": "USDA SR Legacy / FDC 170187",
+    "nutrients": {
+      "calories": 654,
+      "protein": 15.23,
+      "carbs": 13.71,
+      "fats": 65.21
+    },
+    "pricePer100g": null,
+    "currency": "",
+    "allergens": ""
+  },
+  {
+    "id": "fdc170379",
+    "name": "Broccoli, raw",
+    "source": "USDA SR Legacy / FDC 170379",
+    "nutrients": {
+      "calories": 34,
+      "protein": 2.82,
+      "carbs": 6.64,
+      "fats": 0.37
+    },
+    "pricePer100g": null,
+    "currency": "",
+    "allergens": ""
+  },
+  {
+    "id": "fdc170393",
+    "name": "Carrots, raw",
+    "source": "USDA SR Legacy / FDC 170393",
+    "nutrients": {
+      "calories": 41,
+      "protein": 0.93,
+      "carbs": 9.58,
+      "fats": 0.24
+    },
+    "pricePer100g": null,
+    "currency": "",
+    "allergens": ""
+  },
+  {
+    "id": "fdc170438",
+    "name": "Potatoes, boiled, cooked in skin, flesh, without salt",
+    "source": "USDA SR Legacy / FDC 170438",
+    "nutrients": {
+      "calories": 87,
+      "protein": 1.87,
+      "carbs": 20.13,
+      "fats": 0.1
+    },
+    "pricePer100g": null,
+    "currency": "",
+    "allergens": ""
+  },
+  {
+    "id": "fdc170439",
+    "name": "Potatoes, boiled, cooked in skin, skin, without salt",
+    "source": "USDA SR Legacy / FDC 170439",
+    "nutrients": {
+      "calories": 78,
+      "protein": 2.86,
+      "carbs": 17.21,
+      "fats": 0.1
+    },
+    "pricePer100g": null,
+    "currency": "",
+    "allergens": ""
+  },
+  {
+    "id": "fdc170457",
+    "name": "Tomatoes, red, ripe, raw, year round average",
+    "source": "USDA SR Legacy / FDC 170457",
+    "nutrients": {
+      "calories": 18,
+      "protein": 0.88,
+      "carbs": 3.89,
+      "fats": 0.2
+    },
+    "pricePer100g": null,
+    "currency": "",
+    "allergens": ""
+  },
+  {
+    "id": "fdc170519",
+    "name": "Potatoes, boiled, cooked in skin, skin, with salt",
+    "source": "USDA SR Legacy / FDC 170519",
+    "nutrients": {
+      "calories": 78,
+      "protein": 2.86,
+      "carbs": 17.2,
+      "fats": 0.1
+    },
+    "pricePer100g": null,
+    "currency": "",
+    "allergens": ""
+  },
+  {
+    "id": "fdc170872",
+    "name": "Milk, lowfat, fluid, 1% milkfat, with added vitamin A and vitamin D",
+    "source": "USDA SR Legacy / FDC 170872",
+    "nutrients": {
+      "calories": 42,
+      "protein": 3.37,
+      "carbs": 4.99,
+      "fats": 0.97
+    },
+    "pricePer100g": null,
+    "currency": "",
+    "allergens": ""
+  },
+  {
+    "id": "fdc170873",
+    "name": "Milk, lowfat, fluid, 1% milkfat, with added nonfat milk solids, vitamin A and vitamin D",
+    "source": "USDA SR Legacy / FDC 170873",
+    "nutrients": {
+      "calories": 43,
+      "protein": 3.48,
+      "carbs": 4.97,
+      "fats": 0.97
+    },
+    "pricePer100g": null,
+    "currency": "",
+    "allergens": ""
+  },
+  {
+    "id": "fdc170886",
+    "name": "Yogurt, plain, low fat",
+    "source": "USDA SR Legacy / FDC 170886",
+    "nutrients": {
+      "calories": 63,
+      "protein": 5.25,
+      "carbs": 7.04,
+      "fats": 1.55
+    },
+    "pricePer100g": null,
+    "currency": "",
+    "allergens": ""
+  },
+  {
+    "id": "fdc171268",
+    "name": "Milk, lowfat, fluid, 1% milkfat, protein fortified, with added vitamin A and vitamin D",
+    "source": "USDA SR Legacy / FDC 171268",
+    "nutrients": {
+      "calories": 48,
+      "protein": 3.93,
+      "carbs": 5.52,
+      "fats": 1.17
+    },
+    "pricePer100g": null,
+    "currency": "",
+    "allergens": ""
+  },
+  {
+    "id": "fdc171477",
+    "name": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+    "source": "USDA SR Legacy / FDC 171477",
+    "nutrients": {
+      "calories": 165,
+      "protein": 31.02,
+      "carbs": 0,
+      "fats": 3.57
+    },
+    "pricePer100g": null,
+    "currency": "",
+    "allergens": ""
+  },
+  {
+    "id": "fdc171688",
+    "name": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+    "source": "USDA SR Legacy / FDC 171688",
+    "nutrients": {
+      "calories": 52,
+      "protein": 0.26,
+      "carbs": 13.81,
+      "fats": 0.17
+    },
+    "pricePer100g": null,
+    "currency": "",
+    "allergens": ""
+  },
+  {
+    "id": "fdc172421",
+    "name": "Lentils, mature seeds, cooked, boiled, without salt",
+    "source": "USDA SR Legacy / FDC 172421",
+    "nutrients": {
+      "calories": 116,
+      "protein": 9.02,
+      "carbs": 20.13,
+      "fats": 0.38
+    },
+    "pricePer100g": null,
+    "currency": "",
+    "allergens": ""
+  },
+  {
+    "id": "fdc172688",
+    "name": "Bread, whole-wheat, commercially prepared",
+    "source": "USDA SR Legacy / FDC 172688",
+    "nutrients": {
+      "calories": 252,
+      "protein": 12.45,
+      "carbs": 42.71,
+      "fats": 3.5
+    },
+    "pricePer100g": null,
+    "currency": "",
+    "allergens": ""
+  },
+  {
+    "id": "fdc172689",
+    "name": "Bread, whole-wheat, commercially prepared, toasted",
+    "source": "USDA SR Legacy / FDC 172689",
+    "nutrients": {
+      "calories": 306,
+      "protein": 16.27,
+      "carbs": 51.16,
+      "fats": 4.07
+    },
+    "pricePer100g": null,
+    "currency": "",
+    "allergens": ""
+  },
+  {
+    "id": "fdc173424",
+    "name": "Egg, whole, cooked, hard-boiled",
+    "source": "USDA SR Legacy / FDC 173424",
+    "nutrients": {
+      "calories": 155,
+      "protein": 12.58,
+      "carbs": 1.12,
+      "fats": 10.61
+    },
+    "pricePer100g": null,
+    "currency": "",
+    "allergens": ""
+  },
+  {
+    "id": "fdc173757",
+    "name": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+    "source": "USDA SR Legacy / FDC 173757",
+    "nutrients": {
+      "calories": 164,
+      "protein": 8.86,
+      "carbs": 27.42,
+      "fats": 2.59
+    },
+    "pricePer100g": null,
+    "currency": "",
+    "allergens": ""
+  },
+  {
+    "id": "fdc173944",
+    "name": "Bananas, raw",
+    "source": "USDA SR Legacy / FDC 173944",
+    "nutrients": {
+      "calories": 89,
+      "protein": 1.09,
+      "carbs": 22.84,
+      "fats": 0.33
+    },
+    "pricePer100g": null,
+    "currency": "",
+    "allergens": ""
+  },
+  {
+    "id": "fdc175168",
+    "name": "Fish, salmon, Atlantic, farmed, cooked, dry heat",
+    "source": "USDA SR Legacy / FDC 175168",
+    "nutrients": {
+      "calories": 206,
+      "protein": 22.1,
+      "carbs": 0,
+      "fats": 12.35
+    },
+    "pricePer100g": null,
+    "currency": "",
+    "allergens": ""
+  },
+  {
+    "id": "fdc175194",
+    "name": "Beans, kidney, red, mature seeds, cooked, boiled, without salt",
+    "source": "USDA SR Legacy / FDC 175194",
+    "nutrients": {
+      "calories": 127,
+      "protein": 8.67,
+      "carbs": 22.8,
+      "fats": 0.5
+    },
+    "pricePer100g": null,
+    "currency": "",
+    "allergens": ""
+  },
+  {
+    "id": "fdc175242",
+    "name": "Beans, kidney, red, mature seeds, cooked, boiled, with salt",
+    "source": "USDA SR Legacy / FDC 175242",
+    "nutrients": {
+      "calories": 127,
+      "protein": 8.67,
+      "carbs": 22.8,
+      "fats": 0.5
+    },
+    "pricePer100g": null,
+    "currency": "",
+    "allergens": ""
+  },
+  {
+    "id": "fdc171077",
+    "name": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
+    "source": "USDA SR Legacy / FDC 171077",
+    "nutrients": {
+      "calories": 120,
+      "protein": 22.5,
+      "carbs": 0,
+      "fats": 2.62
+    },
+    "pricePer100g": null,
+    "currency": "",
+    "allergens": ""
+  },
+  {
+    "id": "fdc171284",
+    "name": "Yogurt, plain, whole milk",
+    "source": "USDA SR Legacy / FDC 171284",
+    "nutrients": {
+      "calories": 61,
+      "protein": 3.47,
+      "carbs": 4.66,
+      "fats": 3.25
+    },
+    "pricePer100g": null,
+    "currency": "",
+    "allergens": ""
+  },
+  {
+    "id": "fdc172816",
+    "name": "Bread, pita, white, unenriched",
+    "source": "USDA SR Legacy / FDC 172816",
+    "nutrients": {
+      "calories": 275,
+      "protein": 9.1,
+      "carbs": 55.7,
+      "fats": 1.2
+    },
+    "pricePer100g": null,
+    "currency": "",
+    "allergens": ""
+  },
+  {
+    "id": "fdc174916",
+    "name": "Bread, pita, whole-wheat",
+    "source": "USDA SR Legacy / FDC 174916",
+    "nutrients": {
+      "calories": 262,
+      "protein": 9.8,
+      "carbs": 55.89,
+      "fats": 1.71
+    },
+    "pricePer100g": null,
+    "currency": "",
+    "allergens": ""
+  },
+  {
+    "id": "fdc174924",
+    "name": "Bread, white, commercially prepared (includes soft bread crumbs)",
+    "source": "USDA SR Legacy / FDC 174924",
+    "nutrients": {
+      "calories": 266,
+      "protein": 8.85,
+      "carbs": 49.42,
+      "fats": 3.33
+    },
+    "pricePer100g": null,
+    "currency": "",
+    "allergens": ""
+  }
+]

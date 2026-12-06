@@ -16,7 +16,7 @@ import { AppDispatch, RootState } from '../../store';
 import { logExercise } from '../../store/slices/exerciseSlice';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import LinearGradient from 'react-native-linear-gradient';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { StackNavigationProp } from '@react-navigation/stack';
 
 // Glass Card Component
 const GlassCard: React.FC<{ children: React.ReactNode; style?: any }> = ({ children, style }) => (
@@ -24,7 +24,7 @@ const GlassCard: React.FC<{ children: React.ReactNode; style?: any }> = ({ child
 );
 
 type Props = {
-  navigation: NativeStackNavigationProp<any>;
+  navigation: StackNavigationProp<any>;
 };
 
 const EXERCISE_TYPES = [

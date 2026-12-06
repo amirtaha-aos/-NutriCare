@@ -2,23 +2,30 @@ apply plugin: "com.android.application"
 apply plugin: "com.facebook.react"
 apply plugin: "kotlin-android"
 
+def presentationBuild = project.hasProperty("nutriPresentation")
+
 react {
+    if (presentationBuild) entryFile = file("../../presentation.tsx")
     /* Folders */
     root = file("../../")
     reactNativeDir = file("../../node_modules/react-native")
     codegenDir = file("../../node_modules/@react-native/codegen")
 }
 
+def nutriIdentity = new groovy.json.JsonSlurper().parse(file('../../src/services/auth0.config.json'))
+
 android {
     compileSdkVersion rootProject.ext.compileSdkVersion
     namespace "com.nutricare"
 
     defaultConfig {
-        applicationId "com.nutricare"
+        applicationId (presentationBuild ? "com.nutricare.presentation" : "com.nutricare")
+        manifestPlaceholders = [auth0Domain: nutriIdentity.domain ?: "setup-required.invalid", auth0Scheme: presentationBuild ? "com.nutricare.presentation.auth0" : "com.nutricare.auth0", nutriAppLabel: presentationBuild ? "NutriCare Demo" : "@string/app_name"]
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        versionCode 9
+        versionName "1.6.0"
     }
 
     // Link vector icons fonts
@@ -40,12 +47,13 @@ android {
         }
     }
 
+    testBuildType "release"
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
         }
         release {
-            minifyEnabled true
+            minifyEnabled false
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
             signingConfig signingConfigs.debug
         }
@@ -66,6 +74,13 @@ dependencies {
 
     implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.0.0"
 
+    implementation "androidx.camera:camera-core:1.5.0-alpha03"
+    implementation "androidx.camera:camera-camera2:1.5.0-alpha03"
+    implementation "androidx.camera:camera-lifecycle:1.5.0-alpha03"
+    implementation "androidx.camera:camera-view:1.5.0-alpha03"
+    implementation "com.google.mlkit:pose-detection-accurate:18.0.0-beta5"
+    androidTestImplementation "androidx.test:runner:1.5.2"
+    androidTestImplementation "androidx.test.ext:junit:1.1.5"
     // Required for native modules
     implementation "androidx.appcompat:appcompat:1.5.1"
 }

@@ -22,6 +22,11 @@ apply plugin: "com.facebook.react.rootproject"
 
 allprojects {
     repositories {
+        exclusiveContent {
+            forRepository { maven { url 'https://maven.aliyun.com/repository/google/' } }
+            filter { includeGroupByRegex 'androidx\\..*'; includeGroupByRegex 'com\\.android\\..*'; includeGroupByRegex 'com\\.google\\.android\\..*'; includeGroup 'com.google.prefab'; includeGroupByRegex 'com\\.google\\.firebase.*'; includeGroupByRegex 'com\\.google\\.mlkit.*' }
+        }
+
         maven {
             // All of React Native (JS, Obj-C sources, Android binaries) is installed from npm
             url("$rootDir/../node_modules/react-native/android")

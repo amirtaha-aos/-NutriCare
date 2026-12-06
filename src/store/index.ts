@@ -6,7 +6,7 @@ import exerciseReducer from './slices/exerciseSlice';
 import samsungHealthReducer from './slices/samsungHealthSlice';
 import mealPlanReducer from './slices/mealPlanSlice';
 
-export const store = configureStore({
+export const createAppStore = () => configureStore({
   reducer: {
     auth: authReducer,
     nutrition: nutritionReducer,
@@ -22,6 +22,8 @@ export const store = configureStore({
       },
     }),
 });
+
+export const store = createAppStore();
 
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;

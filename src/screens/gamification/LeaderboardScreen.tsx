@@ -70,29 +70,11 @@ const LeaderboardScreen = () => {
       }
     } catch (error) {
       console.error('Error fetching leaderboard:', error);
-      setLeaderboard(getDemoLeaderboard());
-      setUserRank({ rank: 42, weeklyXp: 180 });
+      setLeaderboard([]);
+      setUserRank(null);
     } finally {
       setLoading(false);
     }
-  };
-
-  const getDemoLeaderboard = (): LeaderboardEntry[] => {
-    const names = [
-      'FitnessPro', 'HealthyLife', 'NutritionKing', 'WorkoutQueen',
-      'MealMaster', 'GymRat2024', 'CleanEater', 'ActiveLiving',
-      'FoodTracker', 'StrongMind', 'BalancedDiet', 'CardioKing',
-      'ProteinPower', 'VeggieLife', 'RunnerHigh', 'YogaMaster',
-      'WeightLoss', 'MuscleGain', 'HealthyHabits', 'FitnessJunkie',
-    ];
-
-    return names.map((name, index) => ({
-      userId: `user_${index}`,
-      username: name,
-      weeklyXp: Math.floor(500 - index * 20 + Math.random() * 10),
-      weekNumber: getWeekNumber(new Date()),
-      year: new Date().getFullYear(),
-    }));
   };
 
   const getWeekNumber = (date: Date) => {
@@ -149,7 +131,7 @@ const LeaderboardScreen = () => {
           <View style={styles.headerIcon}>
             <Icon name="podium" size={32} color="#FFD700" />
           </View>
-          <Text style={styles.headerTitle}>Leaderboard</Text>
+          <Text style={styles.headerTitle}>On-device progress</Text>
           <Text style={styles.headerSubtitle}>This Week's Top Players</Text>
         </Animated.View>
 

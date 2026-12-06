@@ -87,6 +87,7 @@ const AddLabTestScreen = ({ navigation, route }: any) => {
         mediaType: 'photo',
         includeBase64: true,
         quality: 0.8,
+        maxWidth:2200,maxHeight:2200,
       },
       (response) => {
         handleImageResponse(response);
@@ -100,6 +101,7 @@ const AddLabTestScreen = ({ navigation, route }: any) => {
         mediaType: 'photo',
         includeBase64: true,
         quality: 0.8,
+        maxWidth:2200,maxHeight:2200,
       },
       (response) => {
         handleImageResponse(response);
@@ -147,7 +149,7 @@ const AddLabTestScreen = ({ navigation, route }: any) => {
 
       Alert.alert(
         'Analysis Complete',
-        'Your lab test has been analyzed successfully',
+        'AI review is ready. Verify extracted values against your report.',
         [
           {
             text: 'View Results',

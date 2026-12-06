@@ -67,7 +67,7 @@ const GenerateMealPlanScreen: React.FC<Props> = ({ navigation }) => {
   };
 
   const handleGenerate = async () => {
-    if (!budget || parseFloat(budget) <= 0) {
+    if (budget && (!Number.isFinite(Number(budget)) || Number(budget) < 0)) {
       Alert.alert('Error', 'Please enter a valid budget');
       return;
     }
@@ -77,7 +77,7 @@ const GenerateMealPlanScreen: React.FC<Props> = ({ navigation }) => {
         generateMealPlan({
           title: title.trim() || undefined,
           duration: parseInt(duration) || 7,
-          budget: parseFloat(budget),
+          budget: Number(budget || 0),
           location: location.trim() || 'Iran',
           preferences,
         })
@@ -123,7 +123,7 @@ const GenerateMealPlanScreen: React.FC<Props> = ({ navigation }) => {
           </View>
           <Text style={styles.headerTitle}>Create Meal Plan</Text>
           <Text style={styles.headerSubtitle}>
-            AI-powered meal planning tailored to your health, budget, and preferences
+            Recipe-based planning using dietary preferences. Nutrition is estimated; ingredient prices are not included.
           </Text>
         </Animated.View>
 
@@ -190,7 +190,7 @@ const GenerateMealPlanScreen: React.FC<Props> = ({ navigation }) => {
               <View style={styles.sectionIcon}>
                 <Icon name="cash" size={20} color="#4CAF50" />
               </View>
-              <Text style={styles.sectionTitle}>Weekly Budget (USD) *</Text>
+              <Text style={styles.sectionTitle}>Budget note (USD, optional)</Text>
             </View>
             <TextInput
               style={styles.input}
@@ -200,7 +200,7 @@ const GenerateMealPlanScreen: React.FC<Props> = ({ navigation }) => {
               keyboardType="decimal-pad"
               placeholderTextColor="#9CA3AF"
             />
-            <Text style={styles.hint}>Enter your total weekly food budget in USD</Text>
+            <Text style={styles.hint}>For your reference only; local plans do not estimate prices.</Text>
           </GlassCard>
         </Animated.View>
 
@@ -295,7 +295,7 @@ const GenerateMealPlanScreen: React.FC<Props> = ({ navigation }) => {
             <View style={styles.generatingHintContainer}>
               <Icon name="information-outline" size={18} color="#388E3C" />
               <Text style={styles.generatingHint}>
-                This may take 30-60 seconds. AI is creating your personalized meal plan...
+                Building your plan from reference recipes…
               </Text>
             </View>
           )}

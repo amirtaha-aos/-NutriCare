@@ -54,6 +54,7 @@ const MedicationsScreen = ({ navigation }: any) => {
       const response = await apiClient.get('/health/profile');
       if (response.data.success) {
         setMedications(response.data.data.medications || []);
+        setInteractionStatus(null);
       }
     } catch (error: any) {
       console.error('Error fetching medications:', error);
@@ -97,7 +98,7 @@ const MedicationsScreen = ({ navigation }: any) => {
             ]
           );
         } else {
-          Alert.alert('✅ No Significant Interactions', summary);
+          Alert.alert('Review required', summary + '\n\nVerify this AI review with a pharmacist. It does not prove that the combination is safe.');
         }
       }
     } catch (error: any) {
@@ -109,7 +110,7 @@ const MedicationsScreen = ({ navigation }: any) => {
   };
 
   const showInteractionDetails = (data: any) => {
-    navigation.navigate('DrugInteractionDetails', { interactionData: data });
+    Alert.alert('Interaction review', [data.summary,...(data.interactions||[]).map((x:any)=>`${x.medications.join(' + ')}: ${x.description}\n${x.recommendation}`),...(data.limitations||[])].join('\n\n'));
   };
 
   const deleteMedication = async (medicationId: string) => {

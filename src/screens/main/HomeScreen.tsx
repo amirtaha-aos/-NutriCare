@@ -1,4 +1,5 @@
-import React, { useEffect, useRef } from 'react';
+import {getCurrentUser} from '../../store/slices/authSlice';
+import React, { useCallback, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -10,6 +11,7 @@ import {
   StatusBar,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect } from '@react-navigation/native';
 import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import MCIcon from 'react-native-vector-icons/MaterialCommunityIcons';
@@ -107,8 +109,6 @@ const HomeScreen: React.FC = () => {
   const slideAnim = useRef(new Animated.Value(50)).current;
 
   useEffect(() => {
-    dispatch(fetchDailyNutrition(selectedDate));
-
     Animated.parallel([
       Animated.timing(fadeAnim, {
         toValue: 1,
@@ -122,6 +122,13 @@ const HomeScreen: React.FC = () => {
       }),
     ]).start();
   }, [dispatch, selectedDate]);
+
+  useFocusEffect(
+    useCallback(() => {
+      dispatch(getCurrentUser());
+      dispatch(fetchDailyNutrition(selectedDate));
+    }, [dispatch, selectedDate])
+  );
 
   const handleRefresh = () => {
     dispatch(fetchDailyNutrition(selectedDate));
@@ -207,6 +214,10 @@ const HomeScreen: React.FC = () => {
             colors={['#4CAF50']}
           />
         }>
+        <TouchableOpacity accessibilityRole="button" onPress={()=>navigation.navigate('MealPlan', {screen:'Care'} as any)} style={{backgroundColor:'#245632',padding:18,borderRadius:18,marginTop:16,marginBottom:12}}>
+          <Text style={{color:'white',fontSize:19,fontWeight:'700'}}>Your nutrition care</Text>
+          <Text style={{color:'#e4f3e7',fontSize:14,marginTop:7}}>Approved plans, health records and meal photos</Text>
+        </TouchableOpacity>
         {/* Header */}
         <Animated.View
           style={[styles.header, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
@@ -312,6 +323,17 @@ const HomeScreen: React.FC = () => {
           />
         </Animated.View>
 
+        <GlassCard style={styles.mealsCard} intensity="strong"><Text style={styles.macroLabel}>AI &amp; clinical care</Text>
+          {[
+            ['Personal and medical profile',()=>navigation.navigate('Settings',{screen:'Profile'} as any)],
+            ['Lab reports and results',()=>navigation.navigate('Settings',{screen:'LabTests'} as any)],
+            ['Medications and interaction review',()=>navigation.navigate('Settings',{screen:'Medications'} as any)],
+            ['Dietary history',()=>navigation.navigate('Settings',{screen:'DietaryHistory'} as any)],
+            ['Weekly plan, nearby shopping & meal photo review',()=>navigation.navigate('MealPlan',{screen:'Care'} as any)],
+            ['Nutrition chat',()=> (navigation as any).navigate('Chat')],
+            ['Exercise guidance & sessions',()=>navigation.navigate('Exercise',{screen:'ExerciseCoach'} as any)]
+          ].map(([label,action])=><TouchableOpacity key={String(label)} onPress={action as ()=>void} style={{paddingVertical:12}}><Text style={{color:'#20583b',fontWeight:'700'}}>{String(label)}</Text></TouchableOpacity>)}
+        </GlassCard>
         {/* Recent Meals */}
         <Animated.View style={{ opacity: fadeAnim, transform: [{ translateY: slideAnim }] }}>
           <GlassCard style={styles.mealsCard} intensity="strong">

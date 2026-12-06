@@ -102,40 +102,12 @@ const AchievementsScreen = ({ navigation }: any) => {
       }
     } catch (error) {
       console.error('Error fetching profile:', error);
-      setProfile({
-        stats: {
-          level: 5,
-          currentXp: 320,
-          xpToNextLevel: 500,
-          totalXp: 1820,
-          currentStreak: 7,
-          longestStreak: 14,
-          mealsLogged: 45,
-          exercisesCompleted: 12,
-          weeklyXp: 180,
-        },
-        badges: {
-          earned: [],
-          total: 20,
-          all: getDemoBadges(),
-        },
-        rank: { rank: 42, weeklyXp: 180 },
-      });
+      setProfile(null);
     } finally {
       setLoading(false);
     }
   };
 
-  const getDemoBadges = (): Badge[] => [
-    { id: 'streak_3', name: 'Getting Started', description: '3 day streak', icon: 'fire', category: 'streak', rarity: 'common', xpReward: 50, earned: true, requirement: { type: 'streak', value: 3 } },
-    { id: 'streak_7', name: 'Week Warrior', description: '7 day streak', icon: 'fire', category: 'streak', rarity: 'common', xpReward: 100, earned: true, requirement: { type: 'streak', value: 7 } },
-    { id: 'streak_14', name: 'Two Week Champion', description: '14 day streak', icon: 'fire', category: 'streak', rarity: 'rare', xpReward: 200, earned: false, requirement: { type: 'streak', value: 14 } },
-    { id: 'meals_10', name: 'Food Logger', description: 'Log 10 meals', icon: 'food', category: 'nutrition', rarity: 'common', xpReward: 50, earned: true, requirement: { type: 'meals', value: 10 } },
-    { id: 'meals_50', name: 'Nutrition Tracker', description: 'Log 50 meals', icon: 'food', category: 'nutrition', rarity: 'common', xpReward: 150, earned: false, requirement: { type: 'meals', value: 50 } },
-    { id: 'exercise_5', name: 'Active Beginner', description: 'Complete 5 workouts', icon: 'dumbbell', category: 'exercise', rarity: 'common', xpReward: 50, earned: true, requirement: { type: 'exercises', value: 5 } },
-    { id: 'level_5', name: 'Rising Star', description: 'Reach level 5', icon: 'star', category: 'special', rarity: 'common', xpReward: 100, earned: true, requirement: { type: 'level', value: 5 } },
-    { id: 'level_10', name: 'Health Hero', description: 'Reach level 10', icon: 'star', category: 'special', rarity: 'rare', xpReward: 250, earned: false, requirement: { type: 'level', value: 10 } },
-  ];
 
   const getRarityColor = (rarity: string) => {
     switch (rarity) {

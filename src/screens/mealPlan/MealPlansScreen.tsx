@@ -82,7 +82,7 @@ const MealPlansScreen: React.FC<Props> = ({ navigation }) => {
             <View style={styles.infoItem}>
               <Icon name="cash" size={16} color="#4CAF50" />
               <Text style={styles.infoText}>
-                {t('mealPlan.budget')}: ${item.budget} | {t('mealPlan.totalCost')}: ${item.totalEstimatedCost.toFixed(2)}
+                {t('mealPlan.budget')}: ${item.budget} | {t('mealPlan.totalCost')}: ${(item.totalEstimatedCost == null ? 'not priced' : item.totalEstimatedCost.toFixed(2))}
               </Text>
             </View>
 

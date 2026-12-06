@@ -1,13 +1,19 @@
 {
   "name": "NutriCareMobile",
-  "version": "1.0.0",
+  "version": "1.6.0",
   "private": true,
   "scripts": {
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "start": "react-native start",
     "test": "jest",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "setup:local": "node scripts/setup-local.cjs",
+    "gateway": "node --env-file=gateway/.env gateway/server.cjs",
+    "test:real": "node --test tests/*.test.cjs",
+    "typecheck": "tsc --noEmit",
+    "setup:care": "node scripts/setup-care.cjs",
+    "setup:auth": "node scripts/configure-auth.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "^1.21.0",
@@ -18,11 +24,13 @@
     "axios": "^1.6.2",
     "date-fns": "^3.0.6",
     "i18next": "^25.7.4",
+    "jose": "^5.10.0",
     "moment": "^2.30.1",
     "react": "^18.2.0",
     "react-hook-form": "^7.49.2",
     "react-i18next": "^16.5.1",
     "react-native": "^0.73.2",
+    "react-native-auth0": "^4.6.0",
     "react-native-encrypted-storage": "^4.0.3",
     "react-native-fs": "^2.20.0",
     "react-native-gesture-handler": "^2.14.1",

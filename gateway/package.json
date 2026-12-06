@@ -1,0 +1,11 @@
+{
+  "name": "nutricare-gateway",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.cjs"
+  },
+  "dependencies": {
+    "jose": "5.10.0"
+  }
+}

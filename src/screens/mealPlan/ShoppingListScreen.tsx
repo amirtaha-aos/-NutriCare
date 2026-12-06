@@ -127,7 +127,7 @@ const ShoppingListScreen: React.FC<Props> = ({ route }) => {
         <Text style={styles.headerTitle}>Shopping List</Text>
         <View style={styles.costBadge}>
           <Icon name="cash" size={16} color="#fff" />
-          <Text style={styles.costText}>${totalCost.toFixed(2)}</Text>
+          <Text style={styles.costText}>${(totalCost == null ? 'not priced' : totalCost.toFixed(2))}</Text>
         </View>
       </Animated.View>
 
@@ -218,7 +218,7 @@ const ShoppingListScreen: React.FC<Props> = ({ route }) => {
                 <Icon name="cash-multiple" size={24} color="#fff" />
                 <Text style={styles.summaryTitle}>Estimated Total</Text>
               </View>
-              <Text style={styles.summaryAmount}>${totalCost.toFixed(2)}</Text>
+              <Text style={styles.summaryAmount}>${(totalCost == null ? 'not priced' : totalCost.toFixed(2))}</Text>
             </LinearGradient>
           </TouchableOpacity>
         </Animated.View>

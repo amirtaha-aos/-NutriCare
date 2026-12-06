@@ -45,7 +45,6 @@ const LanguageSettingsScreen: React.FC = () => {
 
   const languages = [
     { code: 'en', name: t('settings.english'), icon: 'translate', isRTL: false },
-    { code: 'fa', name: t('settings.persian'), icon: 'translate', isRTL: true },
   ];
 
   const handleLanguageChange = async (languageCode: string, isRTL: boolean) => {
@@ -106,7 +105,7 @@ const LanguageSettingsScreen: React.FC = () => {
         </View>
         <Text style={styles.headerTitle}>{t('settings.selectLanguage')}</Text>
         <Text style={styles.headerSubtitle}>
-          {t('settings.currentLanguage')}: {selectedLanguage === 'en' ? 'English' : 'فارسی'}
+          {t('settings.currentLanguage')}: English
         </Text>
       </Animated.View>
 
@@ -165,7 +164,7 @@ const LanguageSettingsScreen: React.FC = () => {
             <Icon name="information" size={20} color="#F59E0B" />
           </View>
           <Text style={styles.infoText}>
-            Changing to Persian (فارسی) will enable Right-to-Left (RTL) layout and may require an app restart.
+            This version of NutriCare uses English throughout the app.
           </Text>
         </GlassCard>
       </Animated.View>

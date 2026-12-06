@@ -75,9 +75,18 @@ const AddMealScreen: React.FC = () => {
     return mealType.charAt(0).toUpperCase() + mealType.slice(1);
   };
 
+  useEffect(()=>{
+    let active=true;
+    const timer=setTimeout(async()=>{
+      if(!searchQuery.trim()){if(active)setSearchResults([]);return;}
+      try{const results=await nutritionService.searchFoods(searchQuery);if(active)setSearchResults(results.data);}catch{if(active)setSearchResults([]);}
+    },220);
+    return ()=>{active=false;clearTimeout(timer);};
+  },[searchQuery]);
   const handleSearch = async () => {
     if (!searchQuery.trim()) return;
 
+    setSelectedFood(null);
     setIsSearching(true);
     try {
       const results = await nutritionService.searchFoods(searchQuery);
@@ -169,6 +178,7 @@ const AddMealScreen: React.FC = () => {
     <View style={styles.container}>
       <StatusBar barStyle="dark-content" translucent backgroundColor="transparent" />
 
+      <TouchableOpacity style={{padding:12,backgroundColor:'#e0f0e2'}} onPress={()=>navigation.navigate('CustomFood' as never)}><Text style={{color:'#245632',textAlign:'center'}}>+ Add food from a nutrition label</Text></TouchableOpacity>
       {/* Background Gradient */}
       <LinearGradient
         colors={['#E8F5E9', '#C8E6C9', '#A5D6A7']}
@@ -199,7 +209,7 @@ const AddMealScreen: React.FC = () => {
             <Icon name="magnify" size={22} color="#6B7280" />
             <TextInput
               style={styles.searchInput}
-              placeholder="Search for food..."
+              placeholder="Food name or kcal per serving"
               placeholderTextColor="#9CA3AF"
               value={searchQuery}
               onChangeText={setSearchQuery}
@@ -240,7 +250,7 @@ const AddMealScreen: React.FC = () => {
                 {searchQuery ? 'No foods found' : 'Search for a food to add'}
               </Text>
               <Text style={styles.emptySubtext}>
-                Enter a food name and tap search
+                Search by English or Persian name, or enter calories
               </Text>
             </View>
           }

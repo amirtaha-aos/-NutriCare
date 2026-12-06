@@ -1,4 +1,7 @@
 import i18n from 'i18next';
+import {I18nManager} from 'react-native';
+I18nManager.allowRTL(false);
+I18nManager.forceRTL(false);
 import { initReactI18next } from 'react-i18next';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import en from './locales/en.json';
@@ -12,7 +15,7 @@ const languageDetector = {
   detect: async (callback: (lang: string) => void) => {
     try {
       const savedLanguage = await AsyncStorage.getItem(LANGUAGE_KEY);
-      callback(savedLanguage || 'en');
+      callback('en');
     } catch (error) {
       callback('en');
     }
@@ -20,7 +23,7 @@ const languageDetector = {
   init: () => {},
   cacheUserLanguage: async (language: string) => {
     try {
-      await AsyncStorage.setItem(LANGUAGE_KEY, language);
+      await AsyncStorage.setItem(LANGUAGE_KEY, 'en');
     } catch (error) {
       console.error('Error caching language:', error);
     }
@@ -31,11 +34,13 @@ i18n
   .use(languageDetector as any)
   .use(initReactI18next)
   .init({
-    compatibilityJSON: 'v3',
+    compatibilityJSON: 'v4',
     resources: {
       en: { translation: en },
-      fa: { translation: fa },
+
     },
+    lng: 'en',
+    supportedLngs: ['en'],
     fallbackLng: 'en',
     interpolation: {
       escapeValue: false,
@@ -48,8 +53,8 @@ i18n
 export default i18n;
 
 export const changeLanguage = async (language: 'en' | 'fa') => {
-  await i18n.changeLanguage(language);
-  await AsyncStorage.setItem(LANGUAGE_KEY, language);
+  await i18n.changeLanguage('en');
+  await AsyncStorage.setItem(LANGUAGE_KEY, 'en');
 };
 
 export const getCurrentLanguage = () => i18n.language;

@@ -85,35 +85,11 @@ const MoodHistoryScreen = () => {
       }
     } catch (error) {
       console.error('Error fetching mood data:', error);
-      // Demo data
-      setEntries(getDemoEntries());
-      setAnalytics({
-        averageMood: 3.8,
-        averageStress: 2.3,
-        totalEntries: 14,
-        moodTrend: 'improving',
-        insights: [
-          { type: 'positive', message: 'Your mood has been improving!' },
-          { type: 'tip', message: 'Exercise seems to boost your mood the most!' },
-        ],
-      });
+      setEntries([]);
+      setAnalytics(null);
     } finally {
       setLoading(false);
     }
-  };
-
-  const getDemoEntries = (): MoodEntry[] => {
-    const moods = ['great', 'good', 'okay', 'good', 'great', 'good', 'okay'];
-    return moods.map((mood, i) => ({
-      _id: `entry_${i}`,
-      mood,
-      moodScore: mood === 'great' ? 5 : mood === 'good' ? 4 : 3,
-      energy: 'medium',
-      stress: 'low',
-      activities: ['exercise', 'work'],
-      factors: ['good_sleep'],
-      date: new Date(Date.now() - i * 24 * 60 * 60 * 1000).toISOString(),
-    }));
   };
 
   const formatDate = (dateStr: string) => {

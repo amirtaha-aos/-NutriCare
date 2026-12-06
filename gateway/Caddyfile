@@ -1,0 +1,3 @@
+{$NUTRICARE_HOST} {
+    reverse_proxy gateway:3001
+}

@@ -49,8 +49,8 @@ const LabTestDetailScreen = ({ route }: any) => {
       case 'mild':
       case 'low':
         return '#84CC16';
-      default:
-        return '#4CAF50';
+      case 'normal': return '#4CAF50';
+      default: return '#64748b';
     }
   };
 
@@ -62,8 +62,8 @@ const LabTestDetailScreen = ({ route }: any) => {
         return 'arrow-up-circle';
       case 'low':
         return 'arrow-down-circle';
-      default:
-        return 'check-circle';
+      case 'normal': return 'check-circle';
+      default: return 'help-circle';
     }
   };
 
@@ -104,6 +104,7 @@ const LabTestDetailScreen = ({ route }: any) => {
           )}
         </Animated.View>
 
+        <GlassCard><Text style={styles.summaryText}>{labTest.results?.provenance ? 'AI-assisted interpretation — verify extracted values against the original report and review with a clinician.' : 'This older record has no verified analysis. Upload the original report again.'}</Text>{results.limitations?.map((x:string,i:number)=><Text key={i} style={styles.summaryText}>{x}</Text>)}{results.nextSteps?.map((x:string,i:number)=><Text key={i} style={styles.summaryText}>{x}</Text>)}</GlassCard>
         {/* Overall Assessment */}
         {results.overallAssessment && (
           <Animated.View style={{ opacity: fadeAnim, transform: [{ translateY: slideAnim }] }}>

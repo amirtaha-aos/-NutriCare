@@ -62,7 +62,7 @@ class NutritionService {
 
   async analyzeFoodWithAI(request: AIAnalysisRequest): Promise<AIAnalysisResponse> {
     // Convert image to base64
-    const imageBase64 = request.imageUri ? await this.convertImageToBase64(request.imageUri) : undefined;
+    const imageBase64 = request.imageBase64 || (request.imageUri ? await this.convertImageToBase64(request.imageUri) : undefined);
 
     const response = await apiClient.post<ApiResponse<AIAnalysisResponse>>(
       '/nutrition/analyze-food',

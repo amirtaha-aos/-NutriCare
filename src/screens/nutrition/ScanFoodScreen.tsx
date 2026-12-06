@@ -14,6 +14,7 @@ import {
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import LinearGradient from 'react-native-linear-gradient';
+import api from '../../services/api.config';
 import { nutritionService } from '../../services';
 import { AIAnalysisResponse } from '../../types';
 
@@ -24,9 +25,12 @@ const GlassCard: React.FC<{ children: React.ReactNode; style?: any }> = ({ child
 
 const ScanFoodScreen: React.FC = () => {
   const [imageUri, setImageUri] = useState<string | null>(null);
+  const [base64,setBase64]=useState<string>();
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [analysisResult, setAnalysisResult] = useState<AIAnalysisResponse | null>(null);
 
+  const [history,setHistory]=useState<any[]>([]);
+  useEffect(()=>{api.get('/nutrition/food-scans').then(r=>setHistory(r.data.data)).catch(()=>{});},[]);
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const slideAnim = useRef(new Animated.Value(30)).current;
 
@@ -48,11 +52,12 @@ const ScanFoodScreen: React.FC = () => {
   const handleTakePhoto = async () => {
     const result = await launchCamera({
       mediaType: 'photo',
-      quality: 0.8,
+      quality: 0.8,includeBase64:true,
+      maxWidth:1600, maxHeight:1600,
     });
 
     if (result.assets && result.assets[0].uri) {
-      setImageUri(result.assets[0].uri);
+      setBase64(result.assets[0].base64);setImageUri(result.assets[0].uri);
       setAnalysisResult(null);
     }
   };
@@ -60,11 +65,12 @@ const ScanFoodScreen: React.FC = () => {
   const handleChoosePhoto = async () => {
     const result = await launchImageLibrary({
       mediaType: 'photo',
-      quality: 0.8,
+      quality: 0.8,includeBase64:true,
+      maxWidth:1600, maxHeight:1600,
     });
 
     if (result.assets && result.assets[0].uri) {
-      setImageUri(result.assets[0].uri);
+      setBase64(result.assets[0].base64);setImageUri(result.assets[0].uri);
       setAnalysisResult(null);
     }
   };
@@ -77,10 +83,10 @@ const ScanFoodScreen: React.FC = () => {
 
     setIsAnalyzing(true);
     try {
-      const result = await nutritionService.analyzeFoodWithAI({ imageUri });
-      setAnalysisResult(result);
-    } catch (error) {
-      Alert.alert('Error', 'Failed to analyze food image');
+      const result = await nutritionService.analyzeFoodWithAI({ imageUri,imageBase64:base64 });
+      setAnalysisResult(result);setHistory(prev=>[result,...prev]);
+    } catch (error:any) {
+      Alert.alert('Analysis unavailable', error.response?.data?.message || 'Failed to analyze food image');
     } finally {
       setIsAnalyzing(false);
     }
@@ -113,9 +119,10 @@ const ScanFoodScreen: React.FC = () => {
             <Icon name="camera-iris" size={32} color="#4CAF50" />
           </View>
           <Text style={styles.headerTitle}>Scan Food</Text>
-          <Text style={styles.headerSubtitle}>AI-powered nutrition analysis</Text>
+          <Text style={styles.headerSubtitle}>Photo nutrition estimate · sent to your configured AI service</Text>
         </Animated.View>
 
+        {!!history.length&&<GlassCard><Text style={styles.headerTitle}>Saved food scans</Text>{history.slice(0,20).map(scan=><TouchableOpacity key={scan.id} onPress={()=>setAnalysisResult(scan)}><Text style={styles.recommendationText}>{scan.foodItems.map((f:any)=>f.name).join(', ')} · {scan.totalNutrition.calories} kcal · {new Date(scan.analyzedAt).toLocaleDateString()}</Text></TouchableOpacity>)}</GlassCard>}
         {/* Image Container */}
         <Animated.View style={{ opacity: fadeAnim, transform: [{ translateY: slideAnim }] }}>
           <GlassCard style={styles.imageCard}>
@@ -207,6 +214,7 @@ const ScanFoodScreen: React.FC = () => {
               </View>
             </GlassCard>
 
+            <GlassCard><Text style={styles.recommendationText}>Estimated portions, not a measured nutrition label. Review before logging.</Text>{(analysisResult as any).limitations?.map((x:string,i:number)=><Text key={i} style={styles.recommendationText}>{x}</Text>)}</GlassCard>
             {/* Detected Foods */}
             {analysisResult.foodItems.length > 0 && (
               <GlassCard>

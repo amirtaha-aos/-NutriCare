@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -9,6 +9,7 @@ import {
   Animated,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import LinearGradient from 'react-native-linear-gradient';
@@ -40,8 +41,6 @@ const NutritionHomeScreen: React.FC = () => {
   const slideAnim = useRef(new Animated.Value(30)).current;
 
   useEffect(() => {
-    dispatch(fetchDailyNutrition(selectedDate));
-
     Animated.parallel([
       Animated.timing(fadeAnim, {
         toValue: 1,
@@ -55,6 +54,12 @@ const NutritionHomeScreen: React.FC = () => {
       }),
     ]).start();
   }, [dispatch, selectedDate]);
+
+  useFocusEffect(
+    useCallback(() => {
+      dispatch(fetchDailyNutrition(selectedDate));
+    }, [dispatch, selectedDate])
+  );
 
   const handleDeleteMeal = (mealId: string) => {
     dispatch(deleteMeal(mealId));

@@ -5,7 +5,8 @@ import LogExerciseScreen from '../screens/exercise/LogExerciseScreen';
 import ExerciseHistoryScreen from '../screens/exercise/ExerciseHistoryScreen';
 import WorkoutPlansScreen from '../screens/exercise/WorkoutPlansScreen';
 import ExerciseCoachScreen from '../screens/exercise/ExerciseCoachScreen';
-import ExerciseSessionScreen from '../screens/exercise/ExerciseSessionScreenV2';
+import ExerciseSessionScreen from '../screens/exercise/LiveExerciseSessionScreen';
+import ManualExerciseSession from '../screens/exercise/ManualSessionScreen';
 import ExerciseSummaryScreen from '../screens/exercise/ExerciseSummaryScreen';
 import ExerciseGuidanceScreen from '../screens/exercise/ExerciseGuidanceScreen';
 
@@ -16,6 +17,7 @@ export type ExerciseStackParamList = {
   WorkoutPlans: undefined;
   ExerciseCoach: undefined;
   ExerciseSession: { exerciseType: string; exerciseName: string };
+  ManualExerciseSession: { exerciseType: string; exerciseName: string };
   ExerciseSummary: {
     exerciseType: string;
     exerciseName: string;
@@ -61,13 +63,14 @@ export const ExerciseNavigator: React.FC = () => {
       <Stack.Screen
         name="ExerciseCoach"
         component={ExerciseCoachScreen}
-        options={{ title: 'AI Exercise Coach' }}
+        options={{ title: 'Live movement coach' }}
       />
       <Stack.Screen
         name="ExerciseSession"
         component={ExerciseSessionScreen}
         options={{ headerShown: false }}
       />
+      <Stack.Screen name="ManualExerciseSession" component={ManualExerciseSession} options={{title:'Manual workout'}}/>
       <Stack.Screen
         name="ExerciseSummary"
         component={ExerciseSummaryScreen}

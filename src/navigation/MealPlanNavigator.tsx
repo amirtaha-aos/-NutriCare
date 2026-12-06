@@ -1,4 +1,5 @@
 import React from 'react';
+import CareScreen from '../screens/care/CareScreen';
 import { createStackNavigator } from '@react-navigation/stack';
 import MealPlansScreen from '../screens/mealPlan/MealPlansScreen';
 import MealPlanDetailScreen from '../screens/mealPlan/MealPlanDetailScreen';
@@ -6,6 +7,7 @@ import GenerateMealPlanScreen from '../screens/mealPlan/GenerateMealPlanScreen';
 import ShoppingListScreen from '../screens/mealPlan/ShoppingListScreen';
 
 export type MealPlanStackParamList = {
+  Care: undefined;
   MealPlans: undefined;
   MealPlanDetail: { planId: string };
   GenerateMealPlan: undefined;
@@ -16,7 +18,7 @@ const Stack = createStackNavigator<MealPlanStackParamList>();
 
 const MealPlanNavigator: React.FC = () => {
   return (
-    <Stack.Navigator
+    <Stack.Navigator initialRouteName="Care"
       screenOptions={{
         headerStyle: {
           backgroundColor: '#4CAF50',
@@ -27,6 +29,7 @@ const MealPlanNavigator: React.FC = () => {
         },
       }}
     >
+      <Stack.Screen name="Care" component={CareScreen} options={{headerShown:false}} />
       <Stack.Screen
         name="MealPlans"
         component={MealPlansScreen}

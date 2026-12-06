@@ -1,4 +1,5 @@
 import React from 'react';
+import CustomFoodScreen from '../screens/nutrition/CustomFoodScreen';
 import { createStackNavigator } from '@react-navigation/stack';
 import { NutritionStackParamList } from '../types';
 import NutritionHomeScreen from '../screens/nutrition/NutritionHomeScreen';
@@ -9,7 +10,7 @@ const Stack = createStackNavigator<NutritionStackParamList>();
 
 export const NutritionNavigator: React.FC = () => {
   return (
-    <Stack.Navigator
+    <Stack.Navigator initialRouteName="NutritionHome"
       screenOptions={{
         headerShown: true,
         headerStyle: {
@@ -17,6 +18,7 @@ export const NutritionNavigator: React.FC = () => {
           shadowOpacity: 0,
         },
       }}>
+      <Stack.Screen name="CustomFood" component={CustomFoodScreen} options={{title:'Food from label'}} />
       <Stack.Screen
         name="NutritionHome"
         component={NutritionHomeScreen}
@@ -31,6 +33,16 @@ export const NutritionNavigator: React.FC = () => {
         name="ScanFood"
         component={ScanFoodScreen}
         options={{ title: 'Scan Food' }}
+      />
+      <Stack.Screen
+        name="AIAnalysis"
+        component={ScanFoodScreen}
+        options={{ title: 'AI Analyze' }}
+      />
+      <Stack.Screen
+        name="MealHistory"
+        component={NutritionHomeScreen}
+        options={{ title: 'Meal History' }}
       />
     </Stack.Navigator>
   );

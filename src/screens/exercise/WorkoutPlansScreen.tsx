@@ -68,7 +68,7 @@ const WorkoutPlansScreen: React.FC = () => {
   const handleGeneratePlan = async () => {
     Alert.alert(
       'Generate Workout Plan',
-      'AI will create a personalized workout plan based on your health profile and fitness level.',
+      'Create a general starter template. Adjust it to your ability; this is not a personalized medical plan.',
       [
         { text: 'Cancel', style: 'cancel' },
         {
@@ -201,7 +201,7 @@ const WorkoutPlansScreen: React.FC = () => {
               <Icon name="clipboard-outline" size={64} color="#81C784" />
               <Text style={styles.emptyStateText}>No workout plans yet</Text>
               <Text style={styles.emptyStateSubtext}>
-                Generate your first AI-powered workout plan
+                Generate your first Template-based workout plan
               </Text>
             </GlassCard>
           </Animated.View>

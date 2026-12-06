@@ -139,14 +139,14 @@ const LabTestsScreen = ({ navigation }: any) => {
         return '#FBBF24';
       case 'mild':
         return '#84CC16';
-      default:
-        return '#4CAF50';
+      case 'normal': return '#4CAF50';
+      default: return '#64748b';
     }
   };
 
   const renderLabTest = ({ item, index }: any) => {
     const testDate = new Date(item.testDate).toLocaleDateString();
-    const severity = item.results?.overallAssessment?.severity || 'normal';
+    const severity = item.results?.overallAssessment?.severity || 'unknown';
     const abnormalCount = item.results?.abnormalities?.length || 0;
 
     return (

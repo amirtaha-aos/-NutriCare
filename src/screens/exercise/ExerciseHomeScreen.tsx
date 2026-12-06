@@ -15,10 +15,10 @@ import { AppDispatch, RootState } from '../../store';
 import { fetchExerciseHistory, fetchDailyStats } from '../../store/slices/exerciseSlice';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import LinearGradient from 'react-native-linear-gradient';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { StackNavigationProp } from '@react-navigation/stack';
 
 type Props = {
-  navigation: NativeStackNavigationProp<any>;
+  navigation: StackNavigationProp<any>;
 };
 
 // Glass Card Component
@@ -215,8 +215,8 @@ const ExerciseHomeScreen: React.FC<Props> = ({ navigation }) => {
                 <Icon name="robot" size={26} color="#fff" />
               </View>
               <View style={styles.aiCoachInfo}>
-                <Text style={styles.aiCoachTitle}>AI Exercise Coach</Text>
-                <Text style={styles.aiCoachSubtitle}>Real-time form analysis</Text>
+                <Text style={styles.aiCoachTitle}>Live camera coach</Text>
+                <Text style={styles.aiCoachSubtitle}>Squat and push-up tracking with sound feedback</Text>
               </View>
               <Icon name="chevron-right" size={24} color="#fff" />
             </LinearGradient>

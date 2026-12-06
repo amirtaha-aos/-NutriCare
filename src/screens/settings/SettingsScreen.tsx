@@ -8,10 +8,11 @@ import {
   Alert,
   StatusBar,
   Animated,
+  Linking,
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
-import { logout } from '../../store/slices/authSlice';
+import {careLogout} from '../../services/care.service';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import LinearGradient from 'react-native-linear-gradient';
 import { StackNavigationProp } from '@react-navigation/stack';
@@ -53,12 +54,14 @@ const SettingsScreen: React.FC<Props> = ({ navigation }) => {
       {
         text: t('settings.logout'),
         style: 'destructive',
-        onPress: () => dispatch(logout() as any),
+        onPress: () => careLogout(),
       },
     ]);
   };
 
   const settingsItems = [
+    {icon:'food-apple',label:'Dietary history',onPress:()=>navigation.navigate('DietaryHistory'),color:'#256c43'},
+    {icon:'cloud-check',label:'AI service connection',onPress:()=>navigation.navigate('Connection'),color:'#256c43'},
     {
       icon: 'account',
       label: t('settings.profile'),
@@ -91,7 +94,7 @@ const SettingsScreen: React.FC<Props> = ({ navigation }) => {
     },
     {
       icon: 'gesture-tap',
-      label: 'Gesture Music Control',
+      label: 'Music player',
       onPress: () => navigation.navigate('GestureMusic'),
       color: '#EC4899',
     },
@@ -104,19 +107,19 @@ const SettingsScreen: React.FC<Props> = ({ navigation }) => {
     {
       icon: 'bell',
       label: t('settings.notifications'),
-      onPress: () => {},
+      onPress: () => Linking.openSettings(),
       color: '#FF9800',
     },
     {
       icon: 'shield-lock',
       label: t('settings.privacy'),
-      onPress: () => {},
+      onPress: () => Alert.alert('Privacy', 'Your records are encrypted on this device. Only the selected image and required context are sent for analysis when you request it. No provider API key is stored in the app.'),
       color: '#607D8B',
     },
     {
       icon: 'information',
       label: t('settings.about'),
-      onPress: () => {},
+      onPress: () => Alert.alert('NutriCare 1.1', 'Personal health tracker. Records work offline; AI analysis requires your configured server. Exercise timers and recipe plans are not live AI analysis.'),
       color: '#6366F1',
     },
   ];
@@ -179,15 +182,15 @@ const SettingsScreen: React.FC<Props> = ({ navigation }) => {
         <Animated.View style={{ opacity: fadeAnim, transform: [{ translateY: slideAnim }] }}>
           <TouchableOpacity
             style={styles.logoutButton}
-            onPress={handleLogout}
+            onPress={()=>Alert.alert('Personal edition','This profile stays on this device. No online sign-in is required.')}
             activeOpacity={0.8}
           >
             <Icon name="logout" size={20} color="#EF4444" />
-            <Text style={styles.logoutButtonText}>{t('settings.logout')}</Text>
+            <Text style={styles.logoutButtonText}>On-device profile</Text>
           </TouchableOpacity>
         </Animated.View>
 
-        <Text style={styles.versionText}>NutriCare v1.0.0</Text>
+        <Text style={styles.versionText}>NutriCare v1.1.0</Text>
 
         <View style={{ height: 40 }} />
       </ScrollView>

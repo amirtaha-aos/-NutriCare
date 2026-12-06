@@ -67,3 +67,22 @@ gradle-wrapper.jar
 backend/node_modules/
 backend/.env
 backend/logs/
+
+gateway/.env
+src/services/localConnection.ts
+artifacts/
+
+# Clinical records and access credentials
+gateway/data/
+gateway/care-access.json
+gateway/*.enc
+
+# Cloudflare local state, credentials and optional private test fixtures
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env.*
+!.env.example
+*.jks
+*.p12
+android/app/src/androidTest/assets/qa-pose.jpg

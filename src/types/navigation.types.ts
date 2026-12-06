@@ -38,6 +38,7 @@ export type MainTabParamList = {
 };
 
 export type NutritionStackParamList = {
+  CustomFood: undefined;
   NutritionHome: undefined;
   AddMeal: {
     mealType?: 'breakfast' | 'lunch' | 'dinner' | 'snack';

@@ -1,4 +1,6 @@
 import React from 'react';
+import {ClinicalRecordsScreen,MedicationRecordsScreen,PatientProfileScreen,DietaryHistoryScreen} from '../screens/care/CareScreen';
+import ConnectionScreen from '../screens/settings/ConnectionScreen';
 import { createStackNavigator } from '@react-navigation/stack';
 import SettingsScreen from '../screens/settings/SettingsScreen';
 import LanguageSettingsScreen from '../screens/settings/LanguageSettingsScreen';
@@ -18,6 +20,8 @@ import GestureMusicScreen from '../screens/music/GestureMusicScreen';
 export type SettingsStackParamList = {
   SettingsHome: undefined;
   Profile: undefined;
+  Connection: undefined;
+  DietaryHistory: undefined;
   LanguageSettings: undefined;
   Medications: undefined;
   AddMedication: { onSuccess?: () => void };
@@ -52,9 +56,11 @@ const SettingsNavigator: React.FC = () => {
         component={SettingsScreen}
         options={{ headerShown: false }}
       />
+      <Stack.Screen name="DietaryHistory" component={DietaryHistoryScreen} options={{title:'Dietary history'}} />
+      <Stack.Screen name="Connection" component={ConnectionScreen} options={{title: 'Analysis service'}} />
       <Stack.Screen
         name="Profile"
-        component={ProfileScreen}
+        component={PatientProfileScreen}
         options={{ title: 'My Profile' }}
       />
       <Stack.Screen
@@ -64,27 +70,27 @@ const SettingsNavigator: React.FC = () => {
       />
       <Stack.Screen
         name="Medications"
-        component={MedicationsScreen}
+        component={MedicationRecordsScreen}
         options={{ title: 'My Medications' }}
       />
       <Stack.Screen
         name="AddMedication"
-        component={AddMedicationScreen}
+        component={MedicationRecordsScreen}
         options={{ title: 'Add Medication' }}
       />
       <Stack.Screen
         name="LabTests"
-        component={LabTestsScreen}
+        component={ClinicalRecordsScreen}
         options={{ title: 'Lab Tests' }}
       />
       <Stack.Screen
         name="AddLabTest"
-        component={AddLabTestScreen}
+        component={ClinicalRecordsScreen}
         options={{ title: 'Upload Lab Test' }}
       />
       <Stack.Screen
         name="LabTestDetail"
-        component={LabTestDetailScreen}
+        component={ClinicalRecordsScreen}
         options={{ title: 'Lab Test Results' }}
       />
       <Stack.Screen

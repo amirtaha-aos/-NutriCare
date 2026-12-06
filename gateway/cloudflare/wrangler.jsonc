@@ -1,0 +1,11 @@
+{
+  "name":"nutricare-care-api",
+  "main":"index.mjs",
+  "compatibility_date":"2026-04-01",
+  "compatibility_flags":["nodejs_compat"],
+  "workers_dev":true,
+  "vars":{"AI_TEST_ONLY":"false"},
+  "preview_urls":false,
+  "durable_objects":{"bindings":[{"name":"CLINIC","class_name":"Clinic"}]},
+  "migrations":[{"tag":"v1","new_sqlite_classes":["Clinic"]}]
+}

@@ -196,7 +196,7 @@ const MealPlanDetailScreen: React.FC<Props> = ({ navigation, route }) => {
             <View style={styles.infoItem}>
               <Icon name="cash" size={16} color="#4CAF50" />
               <Text style={styles.infoText}>
-                ${currentMealPlan.totalEstimatedCost.toFixed(2)} / ${currentMealPlan.budget}
+                ${(currentMealPlan.totalEstimatedCost == null ? 'not priced' : currentMealPlan.totalEstimatedCost.toFixed(2))} / ${currentMealPlan.budget}
               </Text>
             </View>
             <View style={styles.infoItem}>

@@ -120,9 +120,7 @@ const ExerciseSessionScreen = ({ route, navigation }: any) => {
 
     try {
       setIsAnalyzing(true);
-      const photo = await cameraRef.current.takePhoto({
-        qualityPrioritization: 'speed',
-      });
+      const photo = await cameraRef.current.takePhoto();
 
       // Convert photo to base64
       const base64 = await photoToBase64(photo);

@@ -48,6 +48,7 @@ export interface DailyNutritionSummary {
 }
 
 export interface AIAnalysisRequest {
+  imageBase64?:string;
   imageUri?: string;
   description?: string;
 }
